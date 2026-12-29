@@ -1,0 +1,64 @@
+name: repair-desk
+
+services:
+  api:
+    build:
+      context: .
+      target: server
+    environment:
+      DEMO_MODE: ${DEMO_MODE:-true}
+      SECRET_KEY: ${SECRET_KEY:-}
+      DB_HOST: db
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-demo-only-password}
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-}
+      SESSION_DAYS: ${SESSION_DAYS:-}
+      LOGIN_ATTEMPTS: ${LOGIN_ATTEMPTS:-}
+      LOGIN_WINDOW_MINUTES: ${LOGIN_WINDOW_MINUTES:-}
+      MAX_OPEN_ORDERS: ${MAX_OPEN_ORDERS:-}
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+    ports:
+      - ${BIND_ADDRESS:-127.0.0.1}:${PORT:-8000}:8000
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: &logging
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: desk
+      POSTGRES_DB: desk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo-only-password}
+    volumes:
+      - data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: while the database is being created, it answers only on a socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "desk"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+    logging: *logging
+
+  # docker compose run --rm --build tests
+  tests:
+    profiles: [tests]
+    build:
+      context: .
+      target: tests
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-demo-only-password}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  data:

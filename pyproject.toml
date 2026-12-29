@@ -1,0 +1,32 @@
+[project]
+name = "repair-desk"
+version = "1.0.0"
+description = "API with sign-in and roles for a small repair shop (demo project)"
+authors = [{ name = "Kotik" }]
+readme = "README.md"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "PTH", "ASYNC", "DTZ", "S", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"] # Cyrillic letters are intended
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+"migrations/versions/*" = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["app", "tests"]
+
+[[tool.mypy.overrides]]
+module = "asyncpg"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
