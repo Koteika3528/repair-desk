@@ -104,4 +104,4 @@ docker compose run --rm --build tests
 - **Контейнер.** Не root, только для чтения, без лишних прав, с проверкой здоровья. Миграции выполняются при запуске.
 - **Токены на странице.** Лежат в `sessionStorage`, чтобы держать открытыми три роли сразу. В продукте с одним входом лучше cookie с `httpOnly`.
 
-Автор: Kotik, Telegram [@kotik3528](https://t.me/kotik3528)
+Автор: koteika3528, Telegram [@kotik3528](https://t.me/kotik3528). Лицензия: [MIT](LICENSE).

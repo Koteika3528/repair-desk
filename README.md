@@ -82,4 +82,4 @@ The tests run on a real PostgreSQL in a separate database. The linter and types,
 - **Container.** Not root, read-only, without extra privileges, with a health check. Migrations run at the start.
 - **Tokens on the page.** They are in `sessionStorage`, so that three roles can be open side by side. For a product with one sign-in, an `httpOnly` cookie is the better place.
 
-Author: Kotik, Telegram [@kotik3528](https://t.me/kotik3528)
+Author: koteika3528, Telegram [@kotik3528](https://t.me/kotik3528). License: [MIT](LICENSE).
