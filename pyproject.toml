@@ -2,7 +2,7 @@
 name = "repair-desk"
 version = "1.0.0"
 description = "API with sign-in and roles for a small repair shop (demo project)"
-authors = [{ name = "Kotik" }]
+authors = [{ name = "koteika3528" }]
 readme = "README.md"
 requires-python = ">=3.13"
 
